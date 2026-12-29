@@ -7,7 +7,7 @@
 
 Плеер, микшер громкости и ярлыки в одной капсуле у края экрана.
 
-**[Скачать Orbit 1.9.5 для Windows · тестовая версия](https://github.com/orbitbygrafin/Orbit/releases/download/v1.9.5/OrbitSetup-1.9.5.exe)** · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
+**[Скачать Orbit 1.9.6 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.9.6/OrbitSetup-1.9.6.exe)** · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Развёрнутый плеер Orbit с управлением музыкой">
 </div>
@@ -24,13 +24,22 @@
 
 ## Установка
 
-1. Скачайте **OrbitSetup-1.9.5.exe** в разделе [Releases](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.9.5). Архивы Source code содержат материалы этой страницы.
+1. Скачайте **OrbitSetup-1.9.6.exe** в разделе [Releases](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.9.6). Архивы Source code содержат материалы этой страницы.
 2. Запустите установщик, выберите папку и нужные ярлыки. Для управления вкладками оставьте включённым модуль Chrome.
 3. При обновлении выберите прежнюю папку Orbit и оставьте сброс настроек выключенным.
 4. Запустите Orbit. По умолчанию капсула находится сверху по центру экрана.
 
+Установщик версии 1.9.6 не подписан цифровой подписью. Windows может показать предупреждение. Для проверки файла сравните результат команды PowerShell с SHA256SUMS.txt из релиза.
 
+~~~powershell
+Get-FileHash .\OrbitSetup-1.9.6.exe -Algorithm SHA256
+~~~
 
+## Обновления
+
+Если у вас 1.9.5 или более ранняя версия, один раз установите 1.9.6 вручную. Orbit проверяет стабильные релизы GitHub примерно через 45 секунд после запуска и каждые шесть часов работы. В разделе **Управление и обновления** можно отключить автоматические проверки или запустить проверку вручную. Нажмите «Да», чтобы скачать установщик. Orbit проверит подпись релиза и откроет мастер установки. «Нет» откладывает напоминание на 24 часа в пределах текущего сеанса.
+
+При проверке Orbit обращается к GitHub Releases API. GitHub получает IP-адрес соединения и версию Orbit. Настройки, названия треков и адреса вкладок в запрос не входят.
 
 ## Подключение Chrome
 
@@ -50,3 +59,10 @@
 
 В [Issues](https://github.com/orbitbygrafin/Orbit/issues) укажите версию Windows, версию Orbit, шаги для повторения ошибки и ожидаемый результат. Для проблем с вкладками добавьте название сайта и версию Chrome. Перед публикацией скройте личные сообщения и данные на скриншотах.
 
+
+
+## Разработчик и издатель
+
+**Orbit By Grafin** · [supportbyorbit@gmail.com](mailto:supportbyorbit@gmail.com)
+
+© 2026 Orbit By Grafin. Все права защищены. Сторонние названия, товарные знаки и материалы принадлежат их правообладателям.

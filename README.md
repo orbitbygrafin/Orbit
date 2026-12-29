@@ -1,52 +1,54 @@
+**English** · [Русский](./README.ru.md)
+
 <div align="center">
-<img src="./orbit.png" width="82" alt="Логотип Orbit">
+<img src="./orbit.png" width="82" alt="Orbit logo">
 
-# Orbit для Windows 11
+# Orbit for Windows 11
 
-Плеер, микшер громкости и ярлыки в одной капсуле у края экрана.
+A floating media player, volume mixer and shortcut launcher at the edge of your screen.
 
-**[Скачать Orbit 1.9.5 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.9.5/OrbitSetup-1.9.5.exe)** · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.9.5 for Windows · Preview](https://github.com/orbitbygrafin/Orbit/releases/download/v1.9.5/OrbitSetup-1.9.5.exe)** · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
-<img src="./player.png" width="800" alt="Развёрнутый плеер Orbit с управлением музыкой">
+<img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
 
-## Управление без переключения окон
+## Stay in the window you're using
 
-- **Музыка.** Наведите курсор на капсулу или нажмите на неё. Меняйте треки, ставьте воспроизведение на паузу и перематывайте по шкале.
-- **Громкость.** Откройте микшер и выберите приложение или вкладку Chrome. Можно приглушить стрим, оставив музыку на прежней громкости.
-- **Ярлыки.** Перетащите ярлыки с рабочего стола в Orbit, меняйте их порядок мышью и объединяйте в папки.
-- **Оформление.** Выберите положение капсулы, цвета и скорость анимаций. Сохраните настройки в пресет.
-- **Уведомления.** По желанию включите показ уведомлений Telegram. Для этой функции Orbit нужен доступ к уведомлениям Windows.
+- **Music.** Hover over the capsule or click it to open the player. Skip tracks, pause playback or drag the progress bar to seek.
+- **Volume.** Pick an app or a Chrome tab in the mixer. Turn down a stream while keeping your music at the same volume.
+- **Shortcuts.** Drag desktop shortcuts into Orbit, reorder them and group them into folders.
+- **Appearance.** Choose the capsule position, colors and animation speed. Save the combination as a preset.
+- **Notifications.** Optionally display Telegram notifications. This feature requires access to Windows notifications.
 
-<img src="./mixer.png" width="800" alt="Микшер Orbit с отдельными ползунками громкости вкладок">
+<img src="./mixer.png" width="800" alt="Orbit mixer with separate volume sliders for Chrome tabs">
 
-## Установка
+## Installation
 
-1. Скачайте **OrbitSetup-1.9.5.exe** в разделе [Releases](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.9.5). Архивы Source code содержат материалы этой страницы.
-2. Запустите установщик, выберите папку и нужные ярлыки. Для управления вкладками оставьте включённым модуль Chrome.
-3. При обновлении выберите прежнюю папку Orbit и оставьте сброс настроек выключенным.
-4. Запустите Orbit. По умолчанию капсула находится сверху по центру экрана.
+1. Download **OrbitSetup-1.9.5.exe** from [Releases](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.9.5). The source archives contain the documentation and images for this page.
+2. Run the installer and choose the installation folder and shortcuts. Keep the Chrome module selected for per-tab controls.
+3. When updating, select the existing Orbit folder and leave the profile reset option off.
+4. Launch Orbit. The capsule starts at the top center of the screen by default.
 
-Установщик версии 1.9.5 не подписан цифровой подписью. Windows может показать предупреждение. Для проверки файла сравните результат команды PowerShell с SHA256SUMS.txt из релиза.
+The 1.9.5 installer is unsigned. Windows may show a warning. To verify the download, compare the result of this PowerShell command with SHA256SUMS.txt from the release.
 
 ~~~powershell
 Get-FileHash .\OrbitSetup-1.9.5.exe -Algorithm SHA256
 ~~~
 
-## Подключение Chrome
+## Connect Chrome
 
-Микшер Windows работает без расширения. Для управления отдельными вкладками нужны запущенный Orbit и одна копия расширения **Orbit – Tab Audio Controls**.
+The Windows mixer works without the extension. To control individual tabs, run Orbit with one copy of **Orbit – Tab Audio Controls** enabled.
 
-1. Введите `chrome://extensions` в адресную строку Chrome.
-2. Для локальной версии включите режим разработчика, нажмите **Загрузить распакованное расширение** и выберите папку `Orbit-Chrome` внутри установленного Orbit. Если модуль уже подключён из этой папки, нажмите кнопку обновления на его карточке.
-3. Перезагрузите открытые вкладки с музыкой и запустите воспроизведение.
+1. Enter `chrome://extensions` in the Chrome address bar.
+2. For the bundled version, enable Developer mode, click **Load unpacked** and select the `Orbit-Chrome` folder inside the Orbit installation directory. If already loaded from that folder, click Reload on the extension card.
+3. Refresh your open media tabs and start playback.
 
-Автоподключение предусмотрено для YouTube, YouTube Music, VK, Яндекс Музыки, Twitch, Kick, Spotify Web и SoundCloud. Возможности управления зависят от плеера сайта.
+Orbit detects playback automatically on YouTube, YouTube Music, VK, Yandex Music, Twitch, Kick, Spotify Web and SoundCloud. Available controls depend on the website's player.
 
-Для другого сайта нажмите значок Orbit в Chrome и выберите **Allow this site**. Чтобы отозвать доступ, выберите **Remove site access** и перезагрузите открытые страницы сайта.
+On other sites, click the Orbit toolbar icon and choose **Allow this site**. To revoke access, choose **Remove site access** and reload the site's open pages.
 
-[Политика конфиденциальности расширения](https://orbitbygrafin.github.io/orbit-privacy/)
+[Extension privacy policy](https://orbitbygrafin.github.io/orbit-privacy/)
 
-## Обратная связь
+## Feedback
 
-В [Issues](https://github.com/orbitbygrafin/Orbit/issues) укажите версию Windows, версию Orbit, шаги для повторения ошибки и ожидаемый результат. Для проблем с вкладками добавьте название сайта и версию Chrome. Перед публикацией скройте личные сообщения и данные на скриншотах.
+In [Issues](https://github.com/orbitbygrafin/Orbit/issues), include your Windows and Orbit versions, steps to reproduce the problem and the expected result. For tab controls, include the site name and Chrome version. Hide personal messages and private information in screenshots before posting.

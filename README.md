@@ -29,11 +29,10 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 3. When updating, select the existing Orbit folder and leave the profile reset option off.
 4. Launch Orbit. The capsule starts at the top center of the screen by default.
 
-The 1.9.5 installer is unsigned. Windows may show a warning. To verify the download, compare the result of this PowerShell command with SHA256SUMS.txt from the release.
 
-~~~powershell
-Get-FileHash .\OrbitSetup-1.9.5.exe -Algorithm SHA256
-~~~
+
+
+
 
 ## Connect Chrome
 

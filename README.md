@@ -7,7 +7,7 @@
 
 A floating media player, volume mixer and shortcut launcher at the edge of your screen.
 
-**[Download Orbit 1.9.6 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.9.6/OrbitSetup-1.9.6.exe)** · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.10.2 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
@@ -24,30 +24,23 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 
 ## Installation
 
-1. Download **OrbitSetup-1.9.6.exe** from [Releases](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.9.6). The source archives contain the documentation and images for this page.
-2. Run the installer and choose the installation folder and shortcuts. Keep the Chrome module selected for per-tab controls.
-3. When updating, select the existing Orbit folder and leave the profile reset option off.
-4. Launch Orbit. The capsule starts at the top center of the screen by default.
-
-The 1.9.6 installer is unsigned. Windows may show a warning. To verify the download, compare the result of this PowerShell command with SHA256SUMS.txt from the release.
-
-~~~powershell
-Get-FileHash .\OrbitSetup-1.9.6.exe -Algorithm SHA256
-~~~
+1. Download and run [OrbitSetup-1.10.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe). Windows may display an unknown publisher warning.
+2. Choose a folder and shortcuts. To keep your settings when upgrading, select the existing Orbit folder and leave the profile reset option off.
+3. On first launch, take the short tour or skip it. The capsule appears at the top center of the screen.
 
 ## Updates
 
-Install 1.9.6 manually once if you are using 1.9.5 or earlier. Orbit checks GitHub for stable releases about 45 seconds after launch and every six hours while running. Under **Controls and updates**, turn off automatic checks or check manually. When prompted, choose Yes to download the installer. Orbit verifies its release signature before opening the setup wizard. Choosing No postpones the reminder for up to 24 hours within the current session.
+Starting with 1.9.6, Orbit checks for stable releases about 45 seconds after launch and every six hours while running. You choose whether to download and install an update. For a manual check, open **Settings → Controls and updates → Check for updates**.
 
-Checks contact the GitHub Releases API. No Orbit presets, media titles or tab URLs are included. GitHub receives the connection IP address and an Orbit version identifier.
+GitHub receives the connection IP address and the Orbit version during checks. The request does not include presets, media titles or tab URLs.
 
-## Connect Chrome
+## Chrome tab controls
 
-The Windows mixer works without the extension. To control individual tabs, run Orbit with one copy of **Orbit – Tab Audio Controls** enabled.
+Orbit works with Windows media sessions without an extension. Connect the extension for separate volume and playback controls in each tab.
 
-1. Enter `chrome://extensions` in the Chrome address bar.
-2. For the bundled version, enable Developer mode, click **Load unpacked** and select the `Orbit-Chrome` folder inside the Orbit installation directory. If already loaded from that folder, click Reload on the extension card.
-3. Refresh your open media tabs and start playback.
+1. In Orbit, open **Settings → Mixer and volume** and enable **Control individual Chrome tabs**.
+2. Install [Orbit – Tab Audio Controls](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn) from the Chrome Web Store. Disable any unpacked copy first.
+3. Reload your open media tabs and start playback. Click the volume icon in the capsule to open the mixer.
 
 Orbit detects playback automatically on YouTube, YouTube Music, VK, Yandex Music, Twitch, Kick, Spotify Web and SoundCloud. Available controls depend on the website's player.
 
@@ -58,7 +51,6 @@ On other sites, click the Orbit toolbar icon and choose **Allow this site**. To 
 ## Feedback
 
 In [Issues](https://github.com/orbitbygrafin/Orbit/issues), include your Windows and Orbit versions, steps to reproduce the problem and the expected result. For tab controls, include the site name and Chrome version. Hide personal messages and private information in screenshots before posting.
-
 
 ## Developer and publisher
 

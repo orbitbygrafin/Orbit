@@ -1,0 +1,203 @@
+name: Orbit release
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/orbit-release.yml']
+permissions: {}
+concurrency:
+  group: orbit-release
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'orbitbygrafin/Orbit' && github.event_name != 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps: &orbit_checks
+      - name: Check the installer, both signatures and update feeds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          node <<'ORBIT_JS'
+          'use strict'
+          const { createHash, createPublicKey, verify } = require('node:crypto')
+          const { readFileSync } = require('node:fs')
+          const repo = 'orbitbygrafin/Orbit'
+          const api = 'https://api.github.com/repos/' + repo + '/releases'
+          const uploads = 'https://uploads.github.com/repos/' + repo + '/releases/'
+          const files = 'https://github.com/' + repo + '/releases/download/'
+          const key = createPublicKey({ format: 'jwk', key: {
+            kty: 'RSA', e: 'AQAB', n: Buffer.from('xayiNhYfGmm4kKn8aBXFlkxMDccgx61Sw97yp50wJpFSTOcD9UYrZibpd4C9QkRN//h1aY+CjTsXLPf5Mqrc5duRqc8rAWC+y2fQYzcxeNuyZ9ACHeIHREiC7qaIpzv3gxj5aEMk6IA2dp/fU4mfXQvqLxVE9teDBrdQJ2brZds32YodqALwVYIzKx+wjZgaOtlf+UGtQo5KwwOC1XpW+1lc9P+mB2QrjgmCMoWAB1xOdd0hQzmUVFI4lwk3VxaAOvZLB32OyzgGe12wK4VhOIxUe34nPGn2ejrLcPKe0jDvktAGk0F9j9vPy2Qb46WZfiexd41DYUs5AFlOkpM1AJBaE5SkPCvbfbS10+2A0NrCT74lHMrFYfg2DHD0/Ev3Dmwix3k9+1TSUe06ZouP44Jn0Gj5RWh7mrD53K58tajtxwZ+XLrtmuGekVocSEpxEqZIJDMl3rE/748BYtW75MZpk5TH1TdZVL8bqBGMzYLF4x+Oxt3hc4zQmvfWSTHp', 'base64').toString('base64url')
+          } })
+          const marker = 'Orbit.Setup.v1\n'
+          const check = (v, msg) => { if (!v) throw Error(msg) }
+          const sha = data => createHash('sha256').update(data).digest('base64')
+          const valid = t => /^v(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})$/.test(t)
+            && t.slice(1).split('.').every(n => Number(n) < 65535)
+          const compare = (a,b) => {
+            const x = a.slice(1).split('.'), y = b.slice(1).split('.')
+            return x[0]-y[0] || x[1]-y[1] || x[2]-y[2]
+          }
+          const production = r => !r.draft && !r.prerelease && valid(r.tag_name)
+          const nameOf = r => 'OrbitSetup-' + r.tag_name.slice(1) + '.exe'
+          function asset(r, suffix='', optional=false) {
+            const matches = r.assets.filter(a => a.name === nameOf(r) + suffix)
+            if (optional && !matches.length) return null
+            const a = matches[0]
+            check(matches.length === 1 && a.state === 'uploaded' && Number.isSafeInteger(a.id)
+              && a.size > 0 && a.size <= (suffix ? 2048 : 134217728), 'Missing or invalid Orbit asset')
+            return a
+          }
+          function validate(r, exe, sig) {
+            const v = r.tag_name.slice(1)
+            check(exe.length === asset(r).size && exe.length > 384 + marker.length &&
+              exe.subarray(-384-marker.length, -384).equals(Buffer.from(marker)), 'Package format mismatch')
+            const data = marker + v + '\n' + sha(exe.subarray(0,-384))
+            check(verify('sha256',Buffer.from(data),key,exe.subarray(-384)), 'Invalid embedded signature')
+            check(/^[A-Za-z0-9+/]{512}$/.test(sig) &&
+              verify('sha256',Buffer.from(v + '\n' + sha(exe)),key,Buffer.from(sig,'base64')), 'Invalid detached signature')
+          }
+          async function request(path, method='GET', value, anonymous=false) {
+            const binary = Buffer.isBuffer(value)
+            const url = binary ? path : api + path
+            const headers = { Accept:'application/vnd.github+json', 'User-Agent':'Orbit-release-check' }
+            if (!anonymous) headers.Authorization = 'Bearer ' + process.env.GH_TOKEN
+            if (value) headers['Content-Type'] = binary ? 'application/octet-stream' : 'application/json'
+            const res = await fetch(url,{headers,method,redirect:'error',signal:AbortSignal.timeout(30000),
+              body:binary ? value : JSON.stringify(value)})
+            check(res.ok, method + ' GitHub API status ' + res.status)
+            if (method === 'DELETE') {check(res.status === 204, 'Deletion not confirmed'); return}
+            const text = await res.text()
+            if (anonymous) check(Buffer.byteLength(text) <= (path === '/latest' ? 1048576 : 2097152), 'Feed too large')
+            return JSON.parse(text)
+          }
+          async function download(r,a) {
+            let url = new URL(files + r.tag_name + '/' + a.name)
+            for(let i=0;i<5;i++){
+              check(url.protocol === 'https:' && !url.port && !url.username && !url.password &&
+                ['github.com','release-assets.githubusercontent.com','objects.githubusercontent.com'].includes(url.hostname),
+                'Unexpected asset origin')
+              const res = await fetch(url,{redirect:'manual',signal:AbortSignal.timeout(90000)})
+              if(res.status >= 300 && res.status < 400) {
+                url = new URL(res.headers.get('location'),url)
+                continue
+              }
+              check(res.status === 200,'Download status ' + res.status)
+              const chunks=[]
+              let length=0
+              for await(const chunk of res.body) {
+                length+=chunk.length
+                check(length <= a.size,'Excess asset data')
+                chunks.push(chunk)
+              }
+              check(length === a.size,'Incomplete download')
+              return Buffer.concat(chunks)
+            }
+            throw Error('Too many redirects')
+          }
+          const pause = ms => new Promise(resolve=>setTimeout(resolve,ms))
+          async function retry(fn, sleep=pause) {
+            for(const delay of [4000,10000,20000,0]){
+              try {return await fn()} catch(err) {
+                if(!delay) throw err
+                await sleep(delay)
+              }
+            }
+          }
+          async function publish(id, call=request, read=download, wait=pause) {
+            const audit = id === null
+            const r = await call(audit ? '/latest' : '/'+id)
+            const tag = r.tag_name
+            if (!audit && r.prerelease && !(r.body||'').includes('<!-- orbit-publish-v1:')) {
+              console.log('Ordinary preview left unchanged')
+              return
+            }
+            check(valid(tag) && !r.draft && (audit || r.id === id), 'Unexpected release')
+            const list = async () => (await call('?per_page=25&page=1','GET',undefined,true))
+              .filter(production).sort((a,b)=>compare(b.tag_name,a.tag_name))
+            const assertCurrent = async () => {
+              const latest = await call('/latest','GET',undefined,true)
+              const rows = await list()
+              check(rows[0]?.id === r.id && latest.id === r.id && production(latest) &&
+                rows[0].tag_name === tag && latest.tag_name === tag, 'Release feeds do not agree')
+              for(const entry of [latest,rows[0]]) {
+                check(asset(entry).id === asset(r).id && asset(entry,'.sig').id === signature.id, 'Assets changed')
+              }
+              return latest
+            }
+            const proof = (r.body || '').match(/<!-- orbit-publish-v1:([a-zA-Z0-9+/]{512}) -->\s*$/)
+            let signature = asset(r,'.sig',true)
+            check(signature || proof,'Prepare the release with Orbit or attach its matching detached signature')
+            const exe = await retry(()=>read(r,asset(r)),wait)
+            const sig = signature ? (await read(r,signature)).toString('utf8').trim() : proof[1]
+            validate(r,exe,sig)
+            if(proof) check(proof[1] === sig,'Conflicting signatures')
+            const rows = await list()
+            check(!rows.some(x=>compare(x.tag_name,tag)>0),'Newer release detected')
+            const previous = rows.find(x=>compare(x.tag_name,tag)<0)
+            const oldSig = previous && asset(previous,'.sig',true)
+            if(!audit) {
+              check(compare(tag,'v1.11.2')>0 && !r.immutable, 'Archived or immutable release')
+              const latest = await call('/latest')
+              check(latest.id === id || latest.id === previous?.id,'Unexpected current Latest')
+              if(!signature) {
+                const prefix = uploads+id+'/assets'
+                check(r.upload_url.split('{')[0] === prefix,'Unexpected upload URL')
+                signature = await call(prefix+'?name='+nameOf(r)+'.sig','POST',Buffer.from(sig+'\r\n'))
+              }
+              const candidate = await call('/'+id)
+              check(candidate.tag_name === tag && !candidate.draft && candidate.body === r.body &&
+                asset(candidate).id === asset(r).id && asset(candidate,'.sig').id === signature.id,
+                'Release changed during verification')
+              await retry(async()=>{
+                const publicSig = (await read(candidate,signature)).toString('utf8').trim()
+                validate(candidate,exe,publicSig)
+              },wait)
+              const current = await call('/latest')
+              check(current.id === latest.id,'Latest changed during preparation')
+              const patch = {prerelease:false,make_latest:'true'}
+              if(proof) patch.body = r.body.slice(0,proof.index).trimEnd()
+              await call('/'+id,'PATCH',patch)
+            }
+            // Both production client routes must discover and verify exactly the staged installer.
+            await retry(async()=>{
+              const live = await assertCurrent()
+              const received = await read(live,asset(live))
+              check(received.equals(exe),'Public installer changed')
+              validate(live,received,(await read(live,asset(live,'.sig'))).toString('utf8').trim())
+            },wait)
+            console.log('Verified both public feeds and signatures for '+tag)
+            if (audit || !oldSig) return
+            const prior = await call('/'+previous.id)
+            check(production(prior) && !prior.immutable && prior.id === previous.id && prior.id !== id &&
+              prior.tag_name === previous.tag_name && asset(prior,'.sig').id === oldSig.id &&
+              asset(prior).id === asset(previous).id && oldSig.id !== signature.id, 'Previous release changed')
+            const now = await call('/latest')
+            check(now.id === id && asset(now).id === asset(r).id && asset(now,'.sig').id === signature.id,
+              'Latest changed before cleanup')
+            await assertCurrent()
+            await call('/assets/'+oldSig.id,'DELETE')
+            const after = await call('/'+previous.id)
+            check(!asset(after,'.sig',true) && asset(after).id === asset(prior).id,'Review previous release')
+            await assertCurrent()
+            console.log('Removed previous detached signature only: '+prior.tag_name)
+          }
+          const event = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH,'utf8'))
+          const id = process.env.GITHUB_EVENT_NAME === 'release' ? event.release.id : null
+          check(id === null || Number.isSafeInteger(id), 'Invalid release ID')
+          publish(id).catch(e=>{ console.error(e.message); process.exitCode=1 })
+          ORBIT_JS
+
+  publish:
+    if: github.repository == 'orbitbygrafin/Orbit' && github.event_name == 'release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps: *orbit_checks

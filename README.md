@@ -5,9 +5,9 @@
 
 # Orbit for Windows 11
 
-A floating media player, volume mixer and shortcut launcher at the edge of your screen.
+Play local music, control browser playback, adjust app volumes and launch shortcuts from one floating capsule at the edge of your screen.
 
-**[Download Orbit 1.11.2 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.11.3 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.3/OrbitSetup-1.11.3.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
@@ -25,17 +25,17 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 
 ## Installation
 
-1. Download and run [OrbitSetup-1.11.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe). Windows may display an unknown publisher warning.
+1. Download and run [OrbitSetup-1.11.3.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.3/OrbitSetup-1.11.3.exe). Windows may display an unknown publisher warning.
 2. Choose a folder and shortcuts. To keep your settings when upgrading, select the existing Orbit folder and leave the profile reset option off.
 3. On first launch, take the short tour or skip it. The capsule appears at the top center of the screen.
 
 ## Updates
 
-The current installer is **[Orbit 1.11.2](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)**. Starting with 1.11.2, the update window shows release notes and download progress. You can ask Orbit to remind you tomorrow.
+**[Orbit 1.11.3](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.3)** shows your current version, the new version, download size and release notes in the update window. Download the installer now or choose **Remind me tomorrow**.
 
-Orbit 1.9.6 through 1.11.1 can update directly to 1.11.2. If you have 1.9.5, install the current version manually once. For manual installation, download only the EXE. Older versions of Orbit fetch the .exe.sig file automatically to verify the installer.
+With automatic checks enabled, Orbit looks for stable releases about 45 seconds after launch and every six hours while running. To check manually, open **Settings → Controls and updates → Check for updates**. You decide when to install.
 
-Starting with 1.9.6, Orbit checks for stable releases about 45 seconds after launch and every six hours while running. You choose whether to download and install an update. For a manual check, open **Settings → Controls and updates → Check for updates**.
+Orbit 1.9.6 through 1.11.2 can update directly to 1.11.3. If you have 1.9.5, run the installer manually once. For manual installation, download only the EXE. Orbit retrieves the signature file automatically when needed.
 
 GitHub receives the connection IP address and the Orbit version during checks. The request does not include presets, media titles or tab URLs.
 

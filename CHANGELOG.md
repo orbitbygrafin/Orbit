@@ -2,6 +2,24 @@
 
 [English guide](./README.md) · [Инструкция на русском](./README.ru.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)
 
+## [1.11.3](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.3)
+
+### English
+
+- The update window now highlights the new version and download size.
+- Download and reminder controls follow the Orbit theme.
+- Smoother scrolling for longer release notes.
+
+For manual installation, download **OrbitSetup-1.11.3.exe** only.
+
+### Русский
+
+- В окне обновления выделены новая версия и размер загрузки.
+- Кнопки загрузки и напоминания оформлены в выбранной теме Orbit.
+- Длинные списки изменений прокручиваются плавнее.
+
+Для ручной установки скачайте только **OrbitSetup-1.11.3.exe**.
+
 ## [1.11.2](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.2)
 
 ### English

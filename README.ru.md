@@ -7,7 +7,7 @@
 
 Плеер, микшер громкости и ярлыки в одной капсуле у края экрана.
 
-**[Скачать Orbit 1.10.3 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe)** · **[Расширение для Chrome](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [Что нового](./CHANGELOG.md) · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
+**[Скачать Orbit 1.11.2 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)** · **[Расширение для Chrome](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [Что нового](./CHANGELOG.md) · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Развёрнутый плеер Orbit с управлением музыкой">
 </div>
@@ -15,6 +15,7 @@
 ## Управление без переключения окон
 
 - **Музыка.** Наведите курсор на капсулу или нажмите на неё. Меняйте треки, ставьте воспроизведение на паузу и перематывайте по шкале.
+- **Музыка с компьютера.** Нажмите правой кнопкой на капсулу и выберите **Локальная музыка**. Откройте файлы или папку, чтобы запустить воспроизведение.
 - **Громкость.** Откройте микшер и выберите приложение или вкладку Chrome. Можно приглушить стрим, оставив музыку на прежней громкости.
 - **Ярлыки.** Перетащите ярлыки с рабочего стола в Orbit, меняйте их порядок мышью и объединяйте в папки.
 - **Оформление.** Выберите положение капсулы, цвета и скорость анимаций. Сохраните настройки в пресет.
@@ -24,11 +25,13 @@
 
 ## Установка
 
-1. Скачайте [OrbitSetup-1.10.3.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe) и запустите его. Windows может предупредить о неизвестном издателе.
+1. Скачайте [OrbitSetup-1.11.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe) и запустите его. Windows может предупредить о неизвестном издателе.
 2. Выберите папку и нужные ярлыки. При обновлении укажите прежнюю папку и оставьте сброс настроек выключенным.
 3. При первом запуске можно пройти короткое обучение. Капсула появится сверху по центру экрана.
 
 ## Обновления
+
+Установщик текущей версии — **[Orbit 1.11.2](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)**. Отметка Latest на GitHub оставлена у 1.10.3 для совместимости со старыми версиями. Начиная с 1.11.2 окно обновления показывает изменения и ход загрузки. Можно попросить Orbit напомнить завтра.
 
 Если у вас Orbit 1.9.5, один раз установите новую версию вручную. В версиях от 1.9.6 до 1.10.2 примите предложенное обновление до 1.10.3 и снова запустите Orbit. После запуска приложение проверит наличие следующих версий. Для ручной установки достаточно скачать EXE.
 

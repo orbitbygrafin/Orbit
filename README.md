@@ -7,7 +7,7 @@
 
 A floating media player, volume mixer and shortcut launcher at the edge of your screen.
 
-**[Download Orbit 1.10.3 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.11.2 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
@@ -15,6 +15,7 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 ## Stay in the window you're using
 
 - **Music.** Hover over the capsule or click it to open the player. Skip tracks, pause playback or drag the progress bar to seek.
+- **Local music.** Right-click the capsule and select **Local music**. Open individual files or choose a folder to start playback.
 - **Volume.** Pick an app or a Chrome tab in the mixer. Turn down a stream while keeping your music at the same volume.
 - **Shortcuts.** Drag desktop shortcuts into Orbit, reorder them and group them into folders.
 - **Appearance.** Choose the capsule position, colors and animation speed. Save the combination as a preset.
@@ -24,11 +25,13 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 
 ## Installation
 
-1. Download and run [OrbitSetup-1.10.3.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe). Windows may display an unknown publisher warning.
+1. Download and run [OrbitSetup-1.11.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe). Windows may display an unknown publisher warning.
 2. Choose a folder and shortcuts. To keep your settings when upgrading, select the existing Orbit folder and leave the profile reset option off.
 3. On first launch, take the short tour or skip it. The capsule appears at the top center of the screen.
 
 ## Updates
+
+The current installer is **[Orbit 1.11.2](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)**. The Latest label on GitHub stays on 1.10.3 for older updaters. Starting with 1.11.2, the update window shows release notes and download progress. You can ask Orbit to remind you tomorrow.
 
 Orbit 1.9.5 needs a one-time manual installation. If you have 1.9.6 through 1.10.2, install 1.10.3 when prompted and restart Orbit to check for subsequent releases. Only the EXE is needed for manual installation.
 

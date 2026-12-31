@@ -2,6 +2,26 @@
 
 [English guide](./README.md) · [Инструкция на русском](./README.ru.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)
 
+## [1.11.2](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.2)
+
+### English
+
+- Play audio files or an entire folder from the capsule. Orbit shows cover art when available.
+- Update notifications now show the new version, release notes and download progress. Choose when to install or set a reminder for tomorrow.
+- Settings, the music library, the timer and confirmation windows now share the same controls and colors.
+- Orbit checks the active window less often while idle.
+
+Download **OrbitSetup-1.11.2.exe**. To keep your settings, install to the existing Orbit folder and leave profile reset off. The new update window will appear for future releases after installing 1.11.2.
+
+### Русский
+
+- Слушайте файлы или целую папку с музыкой прямо в капсуле. Если у трека есть обложка, Orbit её покажет.
+- В окне обновления видны версия, список изменений и ход загрузки. Установку можно отложить до завтра.
+- Настройки, библиотека, таймер и окна подтверждения получили единое оформление.
+- В простое Orbit реже проверяет активное окно.
+
+Скачайте **OrbitSetup-1.11.2.exe**. Чтобы сохранить настройки, выберите прежнюю папку Orbit и оставьте сброс профиля выключенным. Новое окно обновления появится при следующих выпусках после установки 1.11.2.
+
 ## [1.10.3](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.10.3)
 
 ### English

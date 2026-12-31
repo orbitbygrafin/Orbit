@@ -2,6 +2,24 @@
 
 [English guide](./README.md) · [Инструкция на русском](./README.ru.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)
 
+## [1.11.5](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.5)
+
+### English
+
+- Orbit checks for updates 30 seconds to 5 minutes after the first launch, then roughly every six hours.
+- Restarting Orbit keeps the next check on schedule. If GitHub asks Orbit to wait, automatic retries are spread out.
+- Check for updates immediately in Settings. Repeated clicks reuse the result for 30 seconds.
+
+For manual installation, download **OrbitSetup-1.11.5.exe** only.
+
+### Русский
+
+- Orbit проверяет обновления в течение первых пяти минут после первого запуска, затем примерно раз в шесть часов.
+- При перезапуске Orbit сохраняет расписание проверок. После временного ограничения GitHub приложения на разных компьютерах повторяют запросы в разное время.
+- В настройках можно сразу проверить обновления. В течение 30 секунд повторные нажатия показывают тот же результат.
+
+Для ручной установки скачайте только **OrbitSetup-1.11.5.exe**.
+
 ## [1.11.4](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.4)
 
 ### English

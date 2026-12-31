@@ -5,9 +5,9 @@
 
 # Orbit for Windows 11
 
-Control local music and browser playback from a floating capsule at the edge of your screen. Adjust the volume of each app or Chrome tab and launch your favorite shortcuts.
+Play local music, control browser playback and launch shortcuts from a floating capsule on your Windows 11 desktop. Turn down one app or Chrome tab while keeping the rest at the same volume.
 
-**[Download Orbit 1.11.4 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.4/OrbitSetup-1.11.4.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.11.5 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.5/OrbitSetup-1.11.5.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
@@ -25,19 +25,21 @@ Control local music and browser playback from a floating capsule at the edge of 
 
 ## Installation
 
-1. Download and run [OrbitSetup-1.11.4.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.4/OrbitSetup-1.11.4.exe). Windows may display an unknown publisher warning.
+1. Download and run [OrbitSetup-1.11.5.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.5/OrbitSetup-1.11.5.exe). Windows may display an unknown publisher warning.
 2. Choose a folder and shortcuts. To keep your settings when upgrading, select the existing Orbit folder and leave the profile reset option off.
 3. On first launch, take the short tour or skip it. The capsule appears at the top center of the screen.
 
 ## Updates
 
-**[Orbit 1.11.4](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.4)** checks GitHub’s latest release link directly. This helps Orbit find updates on shared networks even when the GitHub API limit has been reached. If the network blocks the direct check, Orbit can fall back to the API.
+**[Orbit 1.11.5](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.5)** checks GitHub’s latest release link directly. This helps Orbit find updates on shared networks even when the GitHub API limit has been reached. If the network blocks the direct check, Orbit can fall back to the API.
 
-With automatic checks enabled, Orbit looks for updates about 45 seconds after launch and every six hours while running. The update window shows the version, download size and release notes. Choose **Download and install** or **Remind me tomorrow**.
+With automatic checks enabled, Orbit waits 30 seconds to 5 minutes after the first launch. It schedules the next check 5½ to 6½ hours after each successful check and keeps that schedule across restarts. If GitHub asks Orbit to wait, Orbit shows when you can try again and staggers automatic retries.
 
-To check manually, open **Settings → Controls and updates → Check for updates**. Checks within 30 seconds reuse the previous result. If GitHub temporarily limits requests, Orbit shows when to try again and remembers the wait after a restart.
+To check now, open **Settings → Controls and updates → Check for updates**. A manual check starts immediately unless GitHub has requested a pause. Repeated clicks reuse the result for 30 seconds.
 
-Orbit 1.9.6 through 1.11.3 can update directly to 1.11.4. Version 1.9.5 requires a manual installation. If an older version cannot find the update yet, download only **[OrbitSetup-1.11.4.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.4/OrbitSetup-1.11.4.exe)** and select your existing installation folder. Orbit handles the signature automatically.
+When an update is available, Orbit shows the version, download size and release notes. Choose **Download and install** or **Remind me tomorrow**.
+
+Orbit 1.9.6 through 1.11.4 can update directly to 1.11.5. Version 1.9.5 requires a manual installation. If an older version cannot find the update yet, download only **[OrbitSetup-1.11.5.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.5/OrbitSetup-1.11.5.exe)** and select your existing installation folder. Orbit handles the signature automatically.
 
 GitHub receives the connection IP address and the Orbit version during checks. The request does not include presets, media titles or tab URLs.
 

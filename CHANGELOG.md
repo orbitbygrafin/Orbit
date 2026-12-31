@@ -2,6 +2,24 @@
 
 [English guide](./README.md) · [Инструкция на русском](./README.ru.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)
 
+## [1.11.4](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.4)
+
+### English
+
+- Orbit can find updates even when a shared network has reached GitHub’s API limit.
+- Repeated checks within 30 seconds use the previous result.
+- When GitHub asks Orbit to wait, the update window shows when you can try again.
+
+For manual installation, download **OrbitSetup-1.11.4.exe** only.
+
+### Русский
+
+- Orbit может находить обновления, даже если в общей сети закончился лимит запросов к API GitHub.
+- В течение 30 секунд повторная проверка показывает уже полученный результат.
+- Если GitHub просит подождать, в окне обновления видно, когда можно повторить проверку.
+
+Для ручной установки скачайте только **OrbitSetup-1.11.4.exe**.
+
 ## [1.11.3](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.11.3)
 
 ### English

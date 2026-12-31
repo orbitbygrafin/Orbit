@@ -31,9 +31,9 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 
 ## Updates
 
-The current installer is **[Orbit 1.11.2](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)**. The Latest label on GitHub stays on 1.10.3 for older updaters. Starting with 1.11.2, the update window shows release notes and download progress. You can ask Orbit to remind you tomorrow.
+The current installer is **[Orbit 1.11.2](https://github.com/orbitbygrafin/Orbit/releases/download/v1.11.2/OrbitSetup-1.11.2.exe)**. Starting with 1.11.2, the update window shows release notes and download progress. You can ask Orbit to remind you tomorrow.
 
-Orbit 1.9.5 needs a one-time manual installation. If you have 1.9.6 through 1.10.2, install 1.10.3 when prompted and restart Orbit to check for subsequent releases. Only the EXE is needed for manual installation.
+Orbit 1.9.6 through 1.11.1 can update directly to 1.11.2. If you have 1.9.5, install the current version manually once. For manual installation, download only the EXE. Older versions of Orbit fetch the .exe.sig file automatically to verify the installer.
 
 Starting with 1.9.6, Orbit checks for stable releases about 45 seconds after launch and every six hours while running. You choose whether to download and install an update. For a manual check, open **Settings → Controls and updates → Check for updates**.
 

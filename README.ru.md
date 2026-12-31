@@ -7,7 +7,7 @@
 
 Плеер, микшер громкости и ярлыки в одной капсуле у края экрана.
 
-**[Скачать Orbit 1.10.2 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe)** · **[Расширение для Chrome](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [Что нового](./CHANGELOG.md) · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
+**[Скачать Orbit 1.10.3 для Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe)** · **[Расширение для Chrome](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [Что нового](./CHANGELOG.md) · [Все версии](https://github.com/orbitbygrafin/Orbit/releases) · [Сообщить об ошибке](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Развёрнутый плеер Orbit с управлением музыкой">
 </div>
@@ -24,11 +24,13 @@
 
 ## Установка
 
-1. Скачайте [OrbitSetup-1.10.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe) и запустите его. Windows может предупредить о неизвестном издателе.
+1. Скачайте [OrbitSetup-1.10.3.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe) и запустите его. Windows может предупредить о неизвестном издателе.
 2. Выберите папку и нужные ярлыки. При обновлении укажите прежнюю папку и оставьте сброс настроек выключенным.
 3. При первом запуске можно пройти короткое обучение. Капсула появится сверху по центру экрана.
 
 ## Обновления
+
+Если у вас Orbit 1.9.5, один раз установите новую версию вручную. В версиях от 1.9.6 до 1.10.2 примите предложенное обновление до 1.10.3 и снова запустите Orbit. После запуска приложение проверит наличие следующих версий. Для ручной установки достаточно скачать EXE.
 
 Начиная с 1.9.6, Orbit автоматически предлагает новые стабильные версии. Проверка выполняется примерно через 45 секунд после запуска и затем каждые шесть часов. Скачать и установить обновление можно по своему выбору. Для ручной проверки откройте **Настройки → Управление и обновления → Проверить обновления**.
 

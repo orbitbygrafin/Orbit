@@ -1,6 +1,22 @@
-﻿# Orbit · Release notes / История изменений
+# Orbit · Release notes / История изменений
 
 [English guide](./README.md) · [Инструкция на русском](./README.ru.md) · [Chrome Web Store](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)
+
+## [1.10.3](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.10.3)
+
+### English
+
+- Orbit now checks the signature built into the installer before opening an update.
+- This release keeps older versions connected to future updates. If you have 1.9.6 through 1.10.2, accept the update and start Orbit again after installation.
+
+For manual installation, including upgrades from 1.9.5, download only **OrbitSetup-1.10.3.exe**. The small companion file is for older automatic updaters. Keep the existing installation folder and leave the profile reset option off to retain your settings.
+
+### Русский
+
+- Перед запуском обновления Orbit проверяет подпись внутри установщика.
+- Версии от 1.9.6 до 1.10.2 смогут перейти на новый способ обновления. Примите обновление и после установки снова запустите Orbit.
+
+Для ручной установки, в том числе с версии 1.9.5, скачайте только **OrbitSetup-1.10.3.exe**. Второй файл нужен для автоматического обновления старых версий. Чтобы сохранить настройки, оставьте прежнюю папку и не включайте сброс профиля.
 
 ## [1.10.2](https://github.com/orbitbygrafin/Orbit/releases/tag/v1.10.2)
 

@@ -7,7 +7,7 @@
 
 A floating media player, volume mixer and shortcut launcher at the edge of your screen.
 
-**[Download Orbit 1.10.2 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
+**[Download Orbit 1.10.3 for Windows](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe)** · **[Chrome extension](https://chromewebstore.google.com/detail/orbit-%E2%80%93-tab-audio-control/ibhnggfnhnalcngpfmammhdakhclihkn)** · [What’s new](./CHANGELOG.md) · [All releases](https://github.com/orbitbygrafin/Orbit/releases) · [Report a bug](https://github.com/orbitbygrafin/Orbit/issues)
 
 <img src="./player.png" width="800" alt="Expanded Orbit player with playback controls">
 </div>
@@ -24,11 +24,13 @@ A floating media player, volume mixer and shortcut launcher at the edge of your 
 
 ## Installation
 
-1. Download and run [OrbitSetup-1.10.2.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.2/OrbitSetup-1.10.2.exe). Windows may display an unknown publisher warning.
+1. Download and run [OrbitSetup-1.10.3.exe](https://github.com/orbitbygrafin/Orbit/releases/download/v1.10.3/OrbitSetup-1.10.3.exe). Windows may display an unknown publisher warning.
 2. Choose a folder and shortcuts. To keep your settings when upgrading, select the existing Orbit folder and leave the profile reset option off.
 3. On first launch, take the short tour or skip it. The capsule appears at the top center of the screen.
 
 ## Updates
+
+Orbit 1.9.5 needs a one-time manual installation. If you have 1.9.6 through 1.10.2, install 1.10.3 when prompted and restart Orbit to check for subsequent releases. Only the EXE is needed for manual installation.
 
 Starting with 1.9.6, Orbit checks for stable releases about 45 seconds after launch and every six hours while running. You choose whether to download and install an update. For a manual check, open **Settings → Controls and updates → Check for updates**.
 
